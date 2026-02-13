@@ -1,0 +1,19 @@
+<svg width="600" height="360" viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
+  <path
+    d="
+      M 24 0
+      H 510
+      Q 576 0 590 60
+      L 590 300
+      Q 576 360 510 360
+      H 24
+      Q 0 360 0 336
+      V 24
+      Q 0 0 24 0
+      Z
+    "
+    fill="#ffffff"
+    stroke="rgba(28,29,33,0.35)"
+    stroke-width="2"
+  />
+</svg>

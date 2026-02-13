@@ -1,0 +1,23 @@
+{
+  "name": "zub-t-nuxt-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "generate": "nuxt generate"
+  },
+  "dependencies": {
+    "nuxt": "^4.3.1",
+    "sass": "^1.77.0"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-vue": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

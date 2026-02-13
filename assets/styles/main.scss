@@ -1,0 +1,832 @@
+@use 'normalize';
+@use 'variables' as *;
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: $color-text;
+  background: #f3f4f6;
+}
+
+button {
+  font: inherit;
+}
+
+/* Скрытый SVG с clipPath (для screen readers и layout) */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* ==========================================================================
+   Page layout
+   ========================================================================== */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-height: 100vh;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+
+.landing__section {
+  padding: 0;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================================================
+   About — блок с плитками
+   ========================================================================== */
+
+.about {
+  position: relative;
+  width: 100%;
+  max-width: $breakpoint-xl;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about__label {
+  position: absolute;
+  top: 0;
+  left: 2.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  color: #3b82f6;
+}
+
+.about__grid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1370 / 661;
+  height: auto;
+  border-radius: 20px;
+  background: #f3f7ff;
+}
+
+.about__tile {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  padding: 1rem;
+  border-radius: 18px;
+  color: #111827;
+
+  &-content {
+    max-width: 80%;
+  }
+}
+
+/* ---- Плитка main ---- */
+.about__tile--main {
+  left: 0;
+  top: 0;
+  width: 503px;
+  height: 324px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: 24px;
+    background: rgba(28, 29, 33, 0.15);
+    clip-path: url(#about-tile-main);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: 23px;
+    background: #ffffff;
+    clip-path: url(#about-tile-main);
+  }
+
+  .about__tile-content {
+    margin-top: 10%;
+    margin-left: 6%;
+  }
+
+  .about__kicker {
+    margin-top: 7px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: $color-about-text;
+  }
+
+  .about__value {
+    display: inline;
+    position: relative;
+    width: 100px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 160px;
+    line-height: 100%;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: $color-about-text;
+
+    span {
+      position: absolute;
+      top: 5px;
+      left: 152px;
+    }
+  }
+}
+
+/* ---- Плитка reliability ---- */
+.about__tile--reliability {
+  left: 415px;
+  top: 0;
+  width: 586px;
+  height: 324px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 18px;
+    background:
+      url('~/assets/images/about_reliability.svg') 30% center / auto 100% no-repeat,
+      linear-gradient(135deg, #93c5fd, #bfdbfe);
+    clip-path: url(#about-tile-reliability);
+  }
+
+  .about__tile-content {
+    margin-top: 135px;
+    margin-left: 68px;
+    max-width: 61%;
+  }
+
+  .about__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .about__text {
+    margin-top: 12px;
+    margin-left: 1px;
+    font-family: 'TT Norms', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 130%;
+    letter-spacing: 0;
+    color: #ffffff;
+
+    & br{
+      display: none;
+    }
+  }
+}
+
+/* ---- Плитка photo ---- */
+.about__tile--photo {
+  left: 910px;
+  top: 0;
+  width: 456px;
+  height: 325px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 18px;
+    background:
+      linear-gradient(to top, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0)),
+      url('~/assets/images/about_photo.jpg') center/cover no-repeat;
+    clip-path: url(#about-tile-photo);
+  }
+
+  .about__photo-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-top: -14px;
+    margin-left: 65px;
+    max-width: 50%;
+    height: 100%;
+    color: #ffffff;
+  }
+
+  .about__photo-count {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .about__photo-caption {
+    max-width: 300px;
+    margin-top: 8px;
+    font-family: 'TT Norms', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 130%;
+    letter-spacing: 0;
+    color: #ffffff;
+  }
+}
+
+/* ---- Плитка tech ---- */
+.about__tile--tech {
+  left: 0;
+  top: 324px;
+  width: 870px;
+  height: 324px;
+  margin-top: 15px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 18px;
+    background:
+      url('~/assets/images/about_tech.svg') left center / auto 100% no-repeat,
+      linear-gradient(to top, #CDD9E9 20%, #FFFFFF);
+    clip-path: url(#about-tile-tech);
+  }
+
+  .about__tile-content {
+    margin-top: 180px;
+    margin-left: 26px;
+    max-width: 80%;
+
+    .about__text {
+      margin-top: 12px;
+      letter-spacing: 0;
+    }
+  }
+}
+
+/* ---- Плитка area ---- */
+.about__tile--area {
+  left: 784px;
+  top: 324px;
+  width: 583px;
+  height: 319px;
+  margin-top: 15px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: 24px;
+    background: rgba(28, 29, 33, 0.15);
+    clip-path: url(#about-tile-area);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: 23px;
+    background: #ffffff;
+    clip-path: url(#about-tile-area);
+  }
+
+  .about__tile-content {
+    margin-top: 48px;
+    margin-left: 115px;
+    max-width: 75%;
+  }
+
+  .about__value--large {
+    display: inline;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 160px;
+    line-height: 100%;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    color: $color-about-text;
+  }
+
+  .about__value--small {
+    margin-left: 4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    color: $color-about-text;
+
+    sup {
+      font-size: 18px;
+    }
+  }
+
+  .about__area-caption {
+    margin: 0.4rem 0 0;
+    max-width: 85%;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 130%;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: $color-about-text;
+  }
+}
+
+/* ---- Общая типографика about ---- */
+.about__title {
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about__subtitle {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.about__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.about__tile-content {
+  .about__subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 130%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: $color-about-text;
+  }
+
+  .about__text {
+    margin-top: 12px;
+    font-family: 'TT Norms', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 130%;
+    letter-spacing: 0;
+  }
+}
+
+.about__area-caption {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* Резиновые плитки от 769px и выше; при >1370px — на всю ширину */
+@media (min-width: #{$breakpoint-md + 1px}) {
+  .about__tile {
+    box-sizing: border-box;
+  }
+
+  .about__tile-content,
+  .about__photo-content {
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  .about__tile--main {
+    left: 0;
+    top: 0;
+    width: 36.72%;
+    height: 49.02%;
+
+    .about__value {
+      font-size: clamp(72px, 11.68vw, 160px);
+
+      span {
+        left: 0.95em;
+      }
+    }
+
+    .about__kicker {
+      font-size: clamp(14px, 1.9vw, 26px);
+    }
+  }
+
+  .about__tile--reliability {
+    left: 30.29%;
+    top: 0;
+    width: 42.77%;
+    height: 49.02%;
+
+    .about__tile-content {
+      margin-top: 25%;
+      margin-left: 12%;
+      max-width: 65%;
+    }
+
+    .about__title {
+      font-size: clamp(18px, 2.19vw, 30px);
+    }
+
+    .about__text {
+      font-size: clamp(12px, 1.31vw, 18px);
+    }
+  }
+
+  .about__tile--photo {
+    left: 66.42%;
+    top: 0;
+    width: 33.28%;
+    height: 49.17%;
+
+    .about__photo-content {
+      margin-left: 13.96%;
+      max-width: 80%;
+    }
+
+    .about__photo-count {
+      font-size: clamp(24px, 3.07vw, 42px);
+    }
+
+    .about__photo-caption {
+      font-size: clamp(12px, 1.31vw, 18px);
+    }
+  }
+
+  .about__tile--tech {
+    left: 0;
+    top: 51.29%;
+    width: 63.50%;
+    height: 49.02%;
+    margin-top: 0;
+
+    .about__tile-content {
+      margin-top: 21.4%;
+      margin-left: 3.15%;
+      max-width: 80%;
+    }
+
+    .about__subtitle {
+      font-size: clamp(18px, 2.19vw, 30px);
+    }
+
+    .about__text {
+      font-size: clamp(12px, 1.31vw, 18px);
+    }
+  }
+
+  .about__tile--area {
+    margin-top: 35%;
+    left: 57.23%;
+    top: 51.29%;
+    width: 42.55%;
+    height: 48.26%;
+    margin-top: 0;
+
+    .about__tile-content {
+      margin-top: 8.5%;
+      margin-left: 20.6%;
+      max-width: 65%;
+    }
+
+    .about__value--large {
+      font-size: clamp(72px, 11.68vw, 160px);
+    }
+
+    .about__value--small {
+      font-size: clamp(16px, 2.34vw, 32px);
+
+      sup {
+        font-size: clamp(10px, 1.31vw, 18px);
+      }
+    }
+
+    .about__area-caption {
+      max-width: 100%;
+      font-size: clamp(14px, 1.9vw, 26px);
+    }
+  }
+}
+
+@media (min-width: $breakpoint-xl) {
+  .about {
+    max-width: none;
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .landing {
+    padding: 2rem 1.25rem 3rem;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .landing {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  $tile-h: 200px;
+  $overlap: 44px;
+
+  .about {
+    width: auto;
+  }
+  .about__grid {
+    position: relative;
+    height: auto;
+  }
+
+  .about__tile {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+
+  .about__tile--main {
+    height: 208px;
+
+    &::before,
+    &::after {
+      clip-path: url(#about-tile-main--sm);
+    }
+  }
+
+  .about__tile--reliability {
+    top: 190px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 18px;
+      background:
+        url('~/assets/images/about_reliability.svg') 30% center / auto 100% no-repeat,
+        linear-gradient(135deg, #93c5fd, #bfdbfe);
+      clip-path: url(#about-tile-reliability--sm);
+    }
+  }
+
+  .about__tile--photo {
+    top: 389px;
+    height: 210px;
+    min-height: $tile-h;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 18px;
+      background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0)),
+        url('~/assets/images/about_photo.jpg') center/cover no-repeat;
+      clip-path: url(#about-tile-photo--sm);
+    }
+  }
+
+  .about__tile--tech {
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 18px;
+      background:
+        url('~/assets/images/about_tech.svg') 80% center / auto 100% no-repeat,
+        linear-gradient(to top, #CDD9E9 20%, #FFFFFF);
+      clip-path: url(#about-tile-tech--sm);
+    }
+  }
+
+  .about__tile--area {
+    top: 800px;
+    height: 215.5px;
+    padding: 2.8rem 1.4rem;
+
+    &::before,
+    &::after {
+      clip-path: url(#about-tile-area--sm);
+    }
+  }
+
+  .about__tile--reliability {
+    height: 208px;
+    top: 189px;
+    padding: 0;
+  }
+  .about__tile--photo {
+    padding: 0;
+  }
+  .about__tile--tech {
+    padding: 0;
+  }
+  .about__tile--main {
+    padding: 0;
+  }
+
+  .about__tile--main .about__tile-content {
+    margin-top: 17px;
+    margin-left: 24px;
+  }
+
+  .about__tile--main .about__tile-content .about__value {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 100px;
+    line-height: 100%;
+    letter-spacing: -0.002em;
+    text-transform: uppercase;
+    color: #1C1D21;
+  }
+
+  .about__tile--main .about__value span {
+    left: 101px;
+  }
+
+  .about__tile--main .about__tile-content .about__kicker {
+    margin-left: -3px;
+    margin-top: 11px;
+    letter-spacing: 0.02em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 130%;
+    text-transform: uppercase;
+    color: #1C1D21;
+  }
+
+  .about__tile--reliability .about__tile-content {
+    margin-top: 48px;
+    margin-left: 21px;
+    max-width: 95%;
+  }
+
+
+  .about__tile--reliability .about__tile-content .about__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 130%;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .about__tile--reliability .about__tile-content .about__text {
+    font-family: 'TT Norms', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 130%;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+
+  .about__tile--photo .about__photo-content {
+    margin-top: -23px;
+    margin-left: 21px;
+  }
+
+  .about__tile--photo .about__photo-content .about__photo-count {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  
+  .about__tile--photo .about__photo-content .about__photo-caption {
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+    font-family: 'TT Norms', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 130%;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+
+  .about__tile--tech {
+    margin-top: 0;
+    top: 605px;
+    height: 234px;
+  }
+
+  .about__tile--tech .about__tile-content {
+    max-width: 87%;
+    margin-top: 25px;
+    margin-left: 22px;
+  }
+
+
+  .about__tile--tech .about__tile-content .about__subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 130%;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #1C1D21;
+  }
+
+  .about__tile--tech .about__tile-content .about__text {
+    font-family: 'TT Norms', 'Inter', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 130%;
+    letter-spacing: 0.02em;
+    color: rgba(28, 29, 33, 0.8);
+  }
+
+  .about__tile--area .about__tile-content {
+    max-width: 86%;
+    margin: 0;
+  }
+
+
+  .about__tile--area .about__tile-content .about__value--large {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 100px;
+    line-height: 100%;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    color: #1C1D21;
+  }
+
+  .about__tile--area .about__tile-content .about__value--large .about__value--small {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #1C1D21;
+  }
+
+  .about__tile--area .about__tile-content .about__value--large .about__value--small sup {
+    font-size: 12px;
+  }
+
+
+  .about__tile--area .about__tile-content .about__area-caption {
+    max-width: 100%;
+    letter-spacing: 0.02em;
+    margin-top: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 130%;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #1C1D21;
+  }
+}
+
+.about__tile--reliability .about__tile-content .about__text br {
+  
+  @media (max-width: 417px) {
+    display: block
+  }
+  
+  @media (min-width: 418px) and (max-width: $breakpoint-md) {
+    display: none;
+  }
+}
